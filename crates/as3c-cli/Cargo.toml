@@ -1,0 +1,17 @@
+[package]
+name = "as3c-cli"
+description = "The as3c command line compiler"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "as3c"
+path = "src/main.rs"
+
+# Dependencies on the other crates are added as the CLI starts using them.

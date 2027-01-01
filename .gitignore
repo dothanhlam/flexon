@@ -1,6 +1,6 @@
 # Rust
 /target/
-Cargo.lock
+# Cargo.lock is committed: as3c is a binary and the parser crate is nightly-only.
 **/*.rs.bk
 *.pdb
 

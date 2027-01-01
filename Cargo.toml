@@ -1,0 +1,28 @@
+[workspace]
+resolver = "2"
+members = ["crates/*"]
+# spikes/ are standalone throwaway projects with their own [workspace].
+exclude = ["spikes"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/dothanhlam/flexon"
+publish = false
+
+[workspace.dependencies]
+# Parser for AS3 *and* MXML. Requires nightly Rust (see rust-toolchain.toml).
+# Pinned exactly: a nightly-only crate must not drift.
+mxmlextrema-as3parser = "=1.7.0"
+# Internal crates are added here when another crate first depends on them.
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unreachable = "deny"
