@@ -53,3 +53,6 @@ lcov.info
 *.tmp
 *.swp
 *~
+
+# Spikes build output
+spikes/*/target/

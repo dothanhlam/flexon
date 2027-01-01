@@ -1,0 +1,5 @@
+# Nightly is required: the AS3 parser crate uses #![feature(decl_macro, try_blocks)].
+# Pinned so a newer nightly cannot silently break the build. Bump deliberately.
+[toolchain]
+channel = "nightly-2026-12-28"
+components = ["clippy", "rustfmt"]

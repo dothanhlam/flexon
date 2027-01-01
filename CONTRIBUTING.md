@@ -21,8 +21,8 @@ Flexon is in **early development**. We are still in the discovery and planning p
 
 *Requirements will be documented as the project progresses. For now:*
 
-- Rust (latest stable) — for `crates/`
-- Node.js 20+ — for `packages/`
+- Rust **nightly**, pinned in `rust-toolchain.toml` (installed automatically by `rustup`). The AS3 parser crate needs nightly features, so stable cannot build the compiler
+- Node.js 22 (see `.nvmrc`; run `nvm use`) — for `packages/`
 
 ## Code Guidelines
 
