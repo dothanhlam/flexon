@@ -13,23 +13,41 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # The workspace does not exist yet (spikes/ are standalone and not built in CI).
+      # Skip until a root Cargo.toml is added so the job reports success, not failure.
+      - name: Check if Cargo workspace exists
+        id: check
+        run: |
+          if [ -f Cargo.toml ]; then
+            echo "has_cargo=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_cargo=false" >> "$GITHUB_OUTPUT"
+            echo "No root Cargo.toml yet, skipping Rust checks."
+          fi
+
       - name: Install Rust
+        if: steps.check.outputs.has_cargo == 'true'
         # Reads the pinned nightly from rust-toolchain.toml
         run: rustup toolchain install
 
       - name: Cache
+        if: steps.check.outputs.has_cargo == 'true'
         uses: Swatinem/rust-cache@v2
 
       - name: Check formatting
+        if: steps.check.outputs.has_cargo == 'true'
         run: cargo fmt --all -- --check
 
       - name: Clippy
+        if: steps.check.outputs.has_cargo == 'true'
         run: cargo clippy --all-targets --all-features -- -D warnings
 
       - name: Build
+        if: steps.check.outputs.has_cargo == 'true'
         run: cargo build --all
 
       - name: Test
+        if: steps.check.outputs.has_cargo == 'true'
         run: cargo test --all
 
   typescript:
